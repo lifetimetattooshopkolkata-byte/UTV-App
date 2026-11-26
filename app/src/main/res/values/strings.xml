@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">ইউ টিভি</string>
+    <string name="brand_latin">U TV</string>
+    <string name="nav_home">হোম</string>
+    <string name="nav_shorts">শর্টস</string>
+    <string name="nav_create">তৈরি করুন</string>
+    <string name="nav_subscriptions">চ্যানেল</string>
+    <string name="nav_library">লাইব্রেরি</string>
+    <string name="sign_in_google">Google দিয়ে সাইন ইন করুন</string>
+    <string name="sign_out">সাইন আউট</string>
+    <string name="dark_mode">ডার্ক মোড</string>
+    <string name="offline_downloads">অফলাইন ডাউনলোড</string>
+    <string name="admin_panel">এডমিন প্যানেল</string>
+</resources>

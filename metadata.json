@@ -1,0 +1,6 @@
+{
+  "name": "ইউ টিভি",
+  "description": "ইউ টিভি (U TV) - চ্যানেল তৈরি, ভিডিও আপলোড, লাইভ স্ট্রিমিং, অফলাইন ডাউনলোড, ডার্ক মোড এবং পূর্ণ এডমিন কন্ট্রোলসহ ক্লাউড ভিডিও স্ট্রিমিং অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "PublicAppConfig": {
+      "title": "PublicAppConfig",
+      "description": "Publicly readable app-wide settings controlled by Admin including admin mobile number, default upload quota, remote update banner, and website URL.",
+      "type": "object",
+      "properties": {
+        "adminEmail": { "type": "string", "description": "Primary admin email address" },
+        "adminMobile": { "type": "string", "description": "Admin contact mobile number shown to creators requesting upload quota" },
+        "defaultUploadQuota": { "type": "integer", "description": "Default free video upload limit for new channels (default 1)" },
+        "autoApproveVideos": { "type": "boolean", "description": "Whether new uploads publish immediately or start as PENDING" },
+        "latestVersionName": { "type": "string", "description": "Latest remote version name" },
+        "latestVersionCode": { "type": "integer", "description": "Latest remote version code" },
+        "updateMessage": { "type": "string", "description": "Update announcement message" },
+        "websiteUrl": { "type": "string", "description": "Official U TV web URL" },
+        "downloadApkUrl": { "type": "string", "description": "Download link for app updates" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["adminEmail", "adminMobile", "defaultUploadQuota", "autoApproveVideos", "latestVersionName", "latestVersionCode", "updatedAt"]
+    },
+    "AdminSecurity": {
+      "title": "AdminSecurity",
+      "description": "Private admin console lock configuration storing hashed admin passcode and mobile verification.",
+      "type": "object",
+      "properties": {
+        "adminEmail": { "type": "string" },
+        "adminMobile": { "type": "string" },
+        "pinHash": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminEmail", "adminMobile", "pinHash", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized admin account entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "mobile": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated customer account containing email and theme preference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "darkMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "WatchHistoryItem": {
+      "title": "WatchHistoryItem",
+      "description": "Per-user watch history entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "videoId": { "type": "string" },
+        "videoTitle": { "type": "string" },
+        "channelName": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "watchedSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "videoId", "videoTitle", "channelName", "watchedSeconds", "createdAt", "updatedAt"]
+    },
+    "UserInteractionRef": {
+      "title": "UserInteractionRef",
+      "description": "User-scoped reference for subscriptions, liked videos, and watch later.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "title": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetId", "title", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Platform-wide activity audit log (watch, upload, channel create, live) readable only by Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "action": { "type": "string", "enum": ["WATCH", "UPLOAD", "LIVE_START", "CHANNEL_CREATE", "QUOTA_REQUEST"] },
+        "targetId": { "type": "string" },
+        "targetTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "action", "targetId", "targetTitle", "createdAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Creator channel profile with verification, block flag, and per-user upload quota.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "handle": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "bannerStyle": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "uploadQuota": { "type": "integer" },
+        "uploadedCount": { "type": "integer" },
+        "subscriberCount": { "type": "integer" },
+        "totalViews": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "channelName", "handle", "category", "bannerStyle", "verified", "blocked", "uploadQuota", "uploadedCount", "subscriberCount", "totalViews", "createdAt", "updatedAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Uploaded video or live stream item managed in cloud feed.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "channelVerified": { "type": "boolean" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "thumbnailPalette": { "type": "integer" },
+        "durationLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "PENDING", "BLOCKED", "LIVE", "ENDED"] },
+        "shortClip": { "type": "boolean" },
+        "liveStream": { "type": "boolean" },
+        "viewCount": { "type": "integer" },
+        "likeCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "channelId", "channelName", "channelVerified", "title", "category", "videoUrl", "thumbnailPalette", "durationLabel", "status", "shortClip", "liveStream", "viewCount", "likeCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment or live chat message on a video or live stream.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "text": { "type": "string" },
+        "liveChat": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "authorId", "authorName", "authorVerified", "text", "liveChat", "createdAt"]
+    },
+    "QuotaRequest": {
+      "title": "QuotaRequest",
+      "description": "Creator request to Admin for permission to upload additional videos.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "requestedVideos": { "type": "integer" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "channelId", "channelName", "userEmail", "contactPhone", "requestedVideos", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/PublicAppConfig" },
+      "description": "Global application settings (public config and private admin_security lock)."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin accounts."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User account records (owner and admin read/list only)."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryItem" },
+      "description": "User watch history."
+    },
+    "/users/{userId}/subscriptions/{channelId}": {
+      "schema": { "$ref": "#/entities/UserInteractionRef" },
+      "description": "User channel subscriptions."
+    },
+    "/users/{userId}/liked_videos/{videoId}": {
+      "schema": { "$ref": "#/entities/UserInteractionRef" },
+      "description": "User liked videos."
+    },
+    "/users/{userId}/watch_later/{videoId}": {
+      "schema": { "$ref": "#/entities/UserInteractionRef" },
+      "description": "User watch later queue."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Platform activity log readable only by Admin."
+    },
+    "/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Creator channels with quota, verification, and block controls."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/Video" },
+      "description": "Videos and live streams."
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Video comments and live stream chat messages."
+    },
+    "/quota_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/QuotaRequest" },
+      "description": "Creator requests to Admin for extra upload quota."
+    }
+  }
+}
